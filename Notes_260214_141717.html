@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Interactive</title>
+<style>
+@import url('https://fonts.cdnfonts.com/css/martian-mania');
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #ffb6c1;
+  overflow: hidden;
+  position: relative;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  text-align: center;
+  position: relative;
+}
+
+.gif {
+  width: 60vw;
+  max-height: 55vh;
+  object-fit: contain;
+}
+
+.extraGif, .finalGif {
+  position: absolute;
+  width: 30vw;
+  object-fit: contain;
+}
+
+.question {
+  margin-top: 15px;
+  font-size: 3vw;
+  font-family: 'Digitalt', monospace;
+}
+
+.extraText {
+  position: absolute;
+  font-size: 3vw;
+  font-family: 'Digitalt', monospace;
+  max-width: 80%;
+}
+
+.buttons {
+  margin-top: 15px;
+}
+
+button {
+  font-size: 2vw;
+  padding: 15px 30px;
+  margin: 10px;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+#yesBtn {background: green;}
+#noBtn {background: red;}
+
+.finalText {
+  position: absolute;
+  font-size: 3vw;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+.martianText {
+  font-family: 'Martian Mania', cursive;
+  font-size: 4vw;
+  color: white;
+  position: absolute;
+  text-align: center;
+}
+
+.confetti {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.tilted {
+  transform: rotate(-15deg);
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <img id="mainGif" class="gif" src="https://media3.giphy.com/media/v1.Y2lkPTZjMDliOTUyNHA0bTVvcGo0c3ZmZXUydXo1OGZoZHRvNzZzZnpxYmtjcTZmN2F0aSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/wmbWfWe6APqtPW81Wx/giphy.gif">
+  <div id="question" class="question">WILL YOU BE MY VALENTINE, BABY?</div>
+  <div id="buttons" class="buttons">
+    <button id="yesBtn">YES</button>
+    <button id="noBtn">NO</button>
+  </div>
+</div>
+
+<script>
+let noCount = 0;
+const gif = document.getElementById("mainGif");
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const question = document.getElementById("question");
+
+function clearExtras(){
+  document.querySelectorAll(".extraText,.extraGif,.finalText,.martianText,.confetti").forEach(e => e.remove());
+}
+
+function addText(text, top, left, tilt=false){
+  const t = document.createElement("div");
+  t.className = "extraText";
+  t.innerText = text;
+  t.style.top = top;
+  t.style.left = left;
+  if(tilt) t.style.transform = `rotate(${Math.random()*30-15}deg)`;
+  document.body.appendChild(t);
+}
+
+function addGif(url, top, left){
+  const g = document.createElement("img");
+  g.src = url;
+  g.className = "extraGif";
+  g.style.top = top;
+  g.style.left = left;
+  document.body.appendChild(g);
+}
+
+function addFinalImage(url, top, left, tilt=false){
+  const img = document.createElement("img");
+  img.src = url;
+  img.className = "finalGif";
+  img.style.top = top;
+  img.style.left = left;
+  if(tilt) img.style.transform = `rotate(${Math.random()*30-15}deg)`;
+  document.body.appendChild(img);
+}
+
+function addFinalText(text, top, left){
+  const t = document.createElement("div");
+  t.className = "martianText";
+  t.innerText = text;
+  t.style.top = top;
+  t.style.left = left;
+  t.style.transform = "translateX(-50%)";
+  document.body.appendChild(t);
+}
+
+function addConfetti(){
+  const conf = document.createElement("div");
+  conf.className = "confetti";
+  conf.innerHTML = `<iframe src="https://giphy.com/embed/l0MYt5jPR6QX5pnqM" width="100%" height="100%" frameBorder="0" class="giphy-embed" allowFullScreen></iframe>`;
+  document.body.appendChild(conf);
+}
+
+noBtn.onclick = () => {
+  noCount++;
+  clearExtras();
+  if(noCount === 1){
+    gif.src = "https://media0.giphy.com/media/v1.Y2lkPTZjMDliOTUydzdyZGNycG5xaGo3Ymt2dHU2enNkZjcyZzZzenNmcDlhM283bzIwYiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/QjrrSbYaqgi1q/giphy.gif";
+    question.innerText = "HMP! BAD! 🙄";
+    addText("utroha, wrong ka","10%","30%",true);
+    noBtn.style.fontSize = "1.6vw";
+    yesBtn.style.fontSize = "3vw";
+  }
+  else if(noCount === 2){
+    gif.src = "https://media3.giphy.com/media/v1.Y2lkPTZjMDliOTUyb3k5ZzdlNjYxNDIwZ3N5ZXZhNmVsNDZxZ2h3ZDh2eWQ4YnZzMWppayZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/aWMJvA76tNnBR9gkpT/giphy.gif";
+    question.innerText = "";
+    addText("PWEASSHHH PWEASSHHH BABY LOOK O IM SAD NA☹️☹️☹️","75%","10%",false);
+    noBtn.style.fontSize = "1vw";
+    noBtn.style.position = "absolute";
+    noBtn.style.right = "5%";
+    yesBtn.style.fontSize = "3.5vw";
+  }
+  else if(noCount === 3){
+    gif.src = "https://media2.giphy.com/media/v1.Y2lkPTZjMDliOTUya2I0czBoa3RjZzAxdzRqaHV5aDdnM3lyNjhjMG1obmhyMm41bHR2cyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Wvo6vaUsQa3Di/giphy.gif";
+    addText("maluoy ka please 💔","80%","10%",false);
+    noBtn.style.fontSize = "0.7vw";
+    noBtn.style.top = "5px";
+    noBtn.style.left = "5px";
+    yesBtn.style.fontSize = "4vw";
+  }
+  else if(noCount === 4){
+    gif.src = "https://media0.giphy.com/media/v1.Y2lkPTZjMDliOTUydzVtaDg4YTV5N3JsNGRqb2d2NXBuOGpxbnB3NXpmd2oxaGY3N3FjZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/BeDRwOHxHmzWUDfTo7/giphy.gif";
+    addGif("https://media2.giphy.com/media/v1.Y2lkPTZjMDliOTUyd21lYTJsa3JrdnpndWZzdjNveXRlMHZyMnM5YjVjMDV3bjRiZHV2MSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/1z0qdMsSeJjRVPJnGn/giphy.gif","70%","70%");
+    noBtn.style.fontSize = "0.4vw";
+    yesBtn.style.fontSize = "5vw";
+  }
+  else if(noCount >= 5){
+    gif.src = "https://media0.giphy.com/media/v1.Y2lkPTZjMDliOTUyaDhnOXZlNmx3eHAyaW13MmhvNm5yM242MGM0Z24xaG9lZWN5aGJrYyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/11ln5enb6p1YNG/giphy.gif";
+    addText("SAY YES NA PWEASSHHH BABYYYY","10%","50%");
+    noBtn.style.display = "none";
+    yesBtn.style.fontSize = "6vw";
+  }
+};
+
+yesBtn.onclick = () => {
+  clearExtras();
+  gif.style.display = "none";
+  yesBtn.style.display = "none";
+  noBtn.style.display = "none";
+
+  addConfetti();
+  addFinalImage("https://i.imgur.com/XiRV1vd.gif","80%","0%");
+  addFinalImage("https://i.imgur.com/zhjtsi8.jpeg","5%","50%");
+  addFinalText("HAPPY VALENTINES MY PRETTYYY BABYYYY!! 😽💗","25%","50%");
+  addGif("https://media4.giphy.com/media/v1.Y2lkPTZjMDliOTUyN3l4OTNodzFjdnc3YjBxbXRmaG9pajV1bWQ5ZHBqeXNxMm1hYXk3ZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/j9PwcQKxbFMt9NNjEL/giphy.gif","50%","5%");
+  addGif("https://media0.giphy.com/media/v1.Y2lkPTZjMDliOTUyYXBvdnYyenB0ZnppYXN5bzQyczZjdGIzbXU2cG1hY2dnem41ZGN6aSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/vNW1UQEESEXv6lqfn4/giphy.gif","60%","60%");
+  addFinalImage("https://i.imgur.com/ZahuPWW.png","10%","10%",true);
+  addFinalImage("https://i.imgur.com/sSNZqmB.png","30%","70%",false);
+};
+</script>
+
+</body>
+</html>

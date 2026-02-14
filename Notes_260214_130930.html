@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPEN ME</title>
+
+<!-- Using Nunito as placeholder for Nexa Round -->
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    background-color: #ffe6e6;
+    font-family: 'Nunito', sans-serif; /* Replace with Nexa Round if available */
+  }
+
+  h1 {
+    font-size: 3em;
+    margin-bottom: 30px;
+    color: #ff4d6d;
+  }
+
+  #sticker {
+    width: 250px;
+    cursor: pointer;
+    transform: none; /* Ensure steady at first */
+  }
+
+  /* Animation triggered when clicked */
+  #sticker.clicked {
+    transition: transform 0.8s ease;
+    transform: scale(1.2) rotateY(15deg);
+  }
+
+  /* Zoom effect */
+  #sticker.zoom {
+    transition: transform 0.8s ease-in;
+    transform: scale(10);
+  }
+</style>
+</head>
+<body>
+
+<h1>OPEN ME</h1>
+
+<img id="sticker" src="https://media2.giphy.com/media/v1.Y2lkPTZjMDliOTUydHBrNnl6NDVydGF3eDJmMXV3NzdjY2Rpa3Z4dXdxYmgzd2JiOGFqaiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/5axRZ5SMhky9Kj60xk/giphy.gif" alt="Sticker">
+
+<script>
+  const sticker = document.getElementById('sticker');
+
+  sticker.addEventListener('click', () => {
+    // First small tilt/scale animation
+    sticker.classList.add('clicked');
+
+    // Zoom effect after 0.8s
+    setTimeout(() => {
+      sticker.classList.add('zoom');
+    }, 800);
+
+    // Redirect after zoom completes
+    setTimeout(() => {
+      window.location.href = "about:blank"; // replace with your next page
+    }, 1600);
+  });
+</script>
+
+</body>
+</html>
